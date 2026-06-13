@@ -237,15 +237,33 @@ def set_notebook_gpus(notebook, body, defaults):
         raise BadRequest("'gpus' must have a 'vendor' field")
 
     # set the gpus annotation
-    container = notebook["spec"]["template"]["spec"]["containers"][0]
-    vendor = gpus["vendor"]
+    container = notebook_spec["containers"][0]
+    selected_flavor = gpus["uiName"] # TODO check key
+    notebook_spec = notebook["spec"]["template"]["spec"]
+
+    config = utils.load_spawner_ui_config()
+    vendor_options = config.get("gpus", {}).get("value", {}).get("vendors", {})
+    for vendorOption in vendor_options:
+        if vendorOption["uiName"] != selected_flavor:
+            continue
+
+        affinity = flavor_option.get("affinity")
+        if affinity:
+            notebook_spec["affinity"] = affinity
+
+        nodeSelector = flavor_option.get("nodeSelector")
+        if nodeSelector:
+            notebook_spec["nodeSelector"] = nodeSelector
+
+        limitsKey = flavor_option.get("limitsKey")
+
     try:
         num = str(gpus["num"])
     except ValueError:
         raise BadRequest("gpus.num is not a valid number: %s" % gpus["num"])
 
     limits = container["resources"].get("limits", {})
-    limits[vendor] = num
+    limits[limitsKey] = num
 
     container["resources"]["limits"] = limits
 

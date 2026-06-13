@@ -1,7 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, ValidatorFn, AbstractControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { GPUVendor } from 'src/app/types';
+import { GPUFlavor } from 'src/app/types';
 import { JWABackendService } from 'src/app/services/backend.service';
 
 @Component({
@@ -11,10 +11,10 @@ import { JWABackendService } from 'src/app/services/backend.service';
 })
 export class FormGpusComponent implements OnInit {
   @Input() parentForm: FormGroup;
-  @Input() vendors: GPUVendor[] = [];
+  @Input() vendors: GPUFlavor[] = [];
 
   private gpuCtrl: FormGroup;
-  public installedVendors = new Set<string>();
+  public installedFlavors = new Set<string>();
 
   subscriptions = new Subscription();
   maxGPUs = 16;
@@ -41,14 +41,14 @@ export class FormGpusComponent implements OnInit {
       }),
     );
 
-    this.backend.getGPUVendors().subscribe(vendors => {
-      this.installedVendors = new Set(vendors);
+    this.backend.getGPUFlavors().subscribe(flavors => {
+      this.installedFlavors = new Set(flavors);
     });
   }
 
   // Vendor handling
-  public vendorTooltip(vendor: GPUVendor) {
-    return !this.installedVendors.has(vendor.limitsKey)
+  public vendorTooltip(vendor: GPUFlavor) {
+    return !this.installedFlavors.has(vendor.limitsKey)
       ? $localize`There are currently no ${vendor.uiName} GPUs in your cluster.`
       : '';
   }

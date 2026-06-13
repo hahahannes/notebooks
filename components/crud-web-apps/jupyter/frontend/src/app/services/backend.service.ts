@@ -130,7 +130,7 @@ export class JWABackendService extends BackendService {
     );
   }
 
-  public getGPUVendors(): Observable<string[]> {
+  public getGPUFlavors(): Observable<string[]> {
     // Get installed GPU vendors
     const url = `api/gpus`;
 

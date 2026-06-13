@@ -22,7 +22,7 @@ export function getFormDefaults(): FormGroup {
     memory: [1, [Validators.required]],
     memoryLimit: ['', []],
     gpus: fb.group({
-      vendor: ['', []],
+      flavor: ['', []],
       num: ['', []],
     }),
     workspace: fb.group({

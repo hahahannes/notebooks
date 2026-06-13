@@ -1,10 +1,14 @@
-export interface GPUVendor {
+import { AffinityConfig } from "./affinity";
+
+export interface GPUFlavor {
   limitsKey: string;
   uiName: string;
+  nodeSelector?: Record<string, string>[];
+  affinity?: AffinityConfig;
 }
 
 export interface GPU {
-  vendor?: string;
+  flavor?: string;
   num?: string;
-  vendors?: GPUVendor[];
+  flavors?: GPUFlavor[];
 }
